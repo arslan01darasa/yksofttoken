@@ -4,8 +4,8 @@ ifeq ($(uname_s),Linux)
   incprefix=/usr/include
 endif
 ifeq ($(uname_s),Darwin)
-  libprefix=$(shell brew --prefix)/lib
-  incprefix=$(shell brew --prefix)/include
+  libprefix=$(shell brew --prefix libyubikey 2>/dev/null || brew --prefix)/lib
+  incprefix=$(shell brew --prefix libyubikey 2>/dev/null || brew --prefix)/include
 endif
 
 yksoft: yksoft.c
